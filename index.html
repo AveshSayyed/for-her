@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Princess 💖</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a001a, #4d004d);
+            color: #ffb3ff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 400px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.2);
+        }
+
+        h1 { font-size: 2.5em; color: #ff66b2; text-shadow: 2px 2px #330033; }
+        
+        /* Progress Bar Styles */
+        .progress-bg {
+            background: #330033;
+            border-radius: 20px;
+            height: 25px;
+            width: 100%;
+            overflow: hidden;
+            border: 2px solid #ff66b2;
+            margin-top: 10px;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff3399, #ff99cc);
+            transition: width 0.1s linear;
+        }
+
+        /* Buttons */
+        .btn {
+            background: #ff3399;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 15px;
+            box-shadow: 0 4px 15px rgba(255, 51, 153, 0.4);
+        }
+
+        /* Message Taps */
+        .reveal-box {
+            background: rgba(255, 255, 255, 0.1);
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 1px dashed #ffb3ff;
+        }
+        .hidden-text { display: none; font-style: italic; color: #fff; }
+
+        /* Typing Letter Section */
+        #letter-box {
+            text-align: left;
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #fff;
+            white-space: pre-wrap; /* Keeps the line breaks */
+            border-top: 1px solid #ff66b2;
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+
+        .hidden { display: none; }
+        .cursor { display: inline-block; width: 10px; background-color: #ff66b2; animation: blink 1s infinite; }
+        @keyframes blink { 0% { opacity: 0; } 50% { opacity: 1; } 100% { opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div id="screen1" class="container">
+        <h1>Hey Faaizu 💖</h1>
+        <p>I have something to tell you...</p>
+        <button class="btn" onclick="startMeter()">What is it? 😍</button>
+    </div>
+
+    <div id="screen2" class="container hidden">
+        <h2 id="status">Measuring your cuteness...</h2>
+        <div class="progress-bg"><div id="fill" class="progress-fill"></div></div>
+        <h2 id="percent">0%</h2>
+        <button id="nextBtn" class="btn hidden" onclick="showApology()">Continue ➔</button>
+    </div>
+
+    <div id="screen3" class="container hidden">
+        <h2>Tap each heart... 💖</h2>
+        
+        <div class="reveal-box" onclick="reveal(this)">
+            <span>❤ Tap</span>
+            <p class="hidden-text">I'm sorry if I was annoying 🥺</p>
+        </div>
+
+        <div class="reveal-box" onclick="reveal(this)">
+            <span>❤ Tap</span>
+            <p class="hidden-text">I'm sorry for being so stubborn 🙇‍♂️</p>
+        </div>
+
+        <div class="reveal-box" onclick="reveal(this)">
+            <span>❤ Tap</span>
+            <p class="hidden-text">You mean the world to me 👉👈🌹</p>
+        </div>
+
+        <button id="seeMoreBtn" class="btn hidden" onclick="startLetter()">See More ✨</button>
+    </div>
+
+    <div id="screen4" class="container hidden">
+        <div id="letter-box"></div>
+        <span id="cursor" class="cursor">&nbsp;</span>
+    </div>
+
+    <script>
+        let tappedCount = 0;
+        const letterText = "My Faaizu❤️,\n\nI just wanted to take a moment to say how much you mean to me. Sometimes I mess up, and I hate it when things aren't right between us. \n\nYou're the most beautiful person I know, inside and out. Thank you for being so patient with me. I promise to do better because you deserve the best. \n\nPlease forgive me? 💖";
+
+        function startMeter() {
+            document.getElementById('screen1').classList.add('hidden');
+            document.getElementById('screen2').classList.remove('hidden');
+            let fill = document.getElementById('fill');
+            let width = 0;
+            let interval = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(interval);
+                    document.getElementById('nextBtn').classList.remove('hidden');
+                } else {
+                    width++;
+                    fill.style.width = width + '%';
+                    document.getElementById('percent').innerText = width + '%';
+                }
+            }, 30);
+        }
+
+        function showApology() {
+            document.getElementById('screen2').classList.add('hidden');
+            document.getElementById('screen3').classList.remove('hidden');
+        }
+
+        function reveal(el) {
+            if (el.querySelector('span').style.display !== 'none') {
+                el.querySelector('span').style.display = 'none';
+                el.querySelector('.hidden-text').style.display = 'block';
+                tappedCount++;
+                if (tappedCount === 3) {
+                    document.getElementById('seeMoreBtn').classList.remove('hidden');
+                }
+            }
+        }
+
+        function startLetter() {
+            document.getElementById('screen3').classList.add('hidden');
+            document.getElementById('screen4').classList.remove('hidden');
+            
+            let i = 0;
+            let letterBox = document.getElementById('letter-box');
+            
+            function typeWriter() {
+                if (i < letterText.length) {
+                    letterBox.innerHTML += letterText.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 50); // Speed of typing (50ms)
+                } else {
+                    document.getElementById('cursor').style.display = 'none';
+                }
+            }
+            typeWriter();
+        }
+    </script>
+</body>
+</html>
